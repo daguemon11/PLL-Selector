@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>PLL Selector</title>
 
 <style>
@@ -15,891 +14,526 @@
 body {
     margin: 0;
     min-height: 100vh;
-
     font-family: Arial, sans-serif;
-
-    color: #3e3024;
+    color: #3f3022;
 
     background:
-        radial-gradient(
-            circle at 15% 10%,
-            #d8b477 0%,
-            transparent 32%
-        ),
-        radial-gradient(
-            circle at 90% 80%,
-            #9d7047 0%,
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #c9a875,
-            #a98258,
-            #73543a
-        );
+        radial-gradient(circle at 15% 10%, #d9b77e, transparent 32%),
+        radial-gradient(circle at 90% 85%, #9b7049, transparent 35%),
+        linear-gradient(135deg, #c9a574, #a98055, #725237);
 
-    padding: 25px 12px 60px;
+    padding: 24px 12px 60px;
 }
-
-
-/* =====================================================
-   CONTENEDOR
-===================================================== */
 
 .contenedor {
     width: 100%;
-    max-width: 750px;
-
+    max-width: 760px;
     margin: auto;
 }
 
 
-/* =====================================================
+/* =========================
    TITULO
-===================================================== */
+========================= */
 
 .titulo {
     text-align: center;
-
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .titulo h1 {
     margin: 0;
-
-    font-size: 43px;
-    font-weight: 800;
-
-    color: #fff3d6;
-
-    text-shadow:
-        0 3px 8px rgba(55, 35, 20, 0.45);
+    font-size: 44px;
+    color: #fff1d2;
+    text-shadow: 0 3px 8px rgba(50,30,15,.45);
 }
 
 .titulo p {
-    color: #ead7b7;
-
+    color: #ead6b5;
     margin-top: 8px;
-
-    font-size: 15px;
 }
 
 
-/* =====================================================
+/* =========================
    SCRAMBLE
-===================================================== */
+========================= */
 
 .scramble-box {
-
-    padding: 23px;
-
+    background: #f3e2c3;
+    border: 1px solid #a98a64;
     border-radius: 20px;
-
-    background:
-        rgba(246, 230, 201, 0.92);
-
-    border:
-        1px solid rgba(93, 62, 35, 0.25);
-
-    box-shadow:
-        0 12px 30px rgba(55, 35, 20, 0.28);
-
+    padding: 24px;
     text-align: center;
-
     margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(55,35,20,.28);
 }
 
 .scramble-titulo {
-
+    color: #856142;
     font-size: 13px;
-
-    color: #8b6545;
-
-    text-transform: uppercase;
-
     letter-spacing: 3px;
-
+    text-transform: uppercase;
     margin-bottom: 12px;
 }
 
 #scramble {
-
+    color: #493424;
     font-family: monospace;
-
-    font-size: 25px;
-
+    font-size: 24px;
     font-weight: bold;
-
     line-height: 1.7;
-
     word-spacing: 7px;
-
-    color: #4b3625;
 }
 
 
-/* =====================================================
+/* =========================
    PANEL
-===================================================== */
+========================= */
+
+.panel,
+.estadisticas {
+    background: #f1dfc0;
+    border: 1px solid #a98a64;
+    border-radius: 23px;
+    box-shadow: 0 15px 35px rgba(55,35,20,.3);
+}
 
 .panel {
-
     padding: 25px;
-
-    border-radius: 23px;
-
-    background:
-        rgba(244, 225, 194, 0.94);
-
-    border:
-        1px solid rgba(82, 55, 32, 0.2);
-
-    box-shadow:
-        0 15px 35px rgba(55, 35, 20, 0.3);
 }
 
 
-/* =====================================================
-   BOTON PRINCIPAL
-===================================================== */
+/* =========================
+   BOTON
+========================= */
 
 #botonPrincipal {
-
     width: 100%;
-
     padding: 19px;
 
     border: none;
-
     border-radius: 15px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #8c633e,
-            #65452d
-        );
+    background: linear-gradient(135deg, #88603d, #65452d);
 
-    color: #fff1d5;
-
+    color: #fff0d1;
     font-size: 22px;
-
     font-weight: bold;
 
     cursor: pointer;
 
-    box-shadow:
-        0 7px 18px rgba(65, 40, 20, 0.3);
+    box-shadow: 0 7px 18px rgba(65,40,20,.3);
 
-    transition: 0.2s;
+    transition: .2s;
 }
 
 #botonPrincipal:hover {
-
     transform: translateY(-2px);
-
-    background:
-        linear-gradient(
-            135deg,
-            #9c7149,
-            #704d31
-        );
-}
-
-#botonPrincipal:active {
-
-    transform: scale(0.98);
+    background: linear-gradient(135deg, #9a7049, #704d31);
 }
 
 
-/* =====================================================
+/* =========================
    OPCIONES
-===================================================== */
+========================= */
 
 #opciones {
-
     display: none;
-
     flex-direction: column;
-
     gap: 9px;
-
     margin-top: 17px;
 }
 
 .opcion {
-
     width: 100%;
-
     padding: 15px;
 
     border-radius: 12px;
+    border: 1px solid #c4a47b;
 
-    border:
-        1px solid #c4a47b;
-
-    background:
-        #ead5b2;
+    background: #ead5b2;
 
     color: #4c3725;
 
     font-size: 16px;
-
     font-weight: bold;
 
     cursor: pointer;
-
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .opcion:hover {
-
-    background:
-        #f0dfc1;
-
-    transform:
-        translateX(4px);
-
-    border-color:
-        #96704b;
-}
-
-.opcion:active {
-
-    transform:
-        scale(0.98);
+    background: #f0dfc1;
+    transform: translateX(4px);
 }
 
 
-/* =====================================================
-   PAJARITAS DORADAS
-===================================================== */
+/* =========================
+   DORADAS
+========================= */
 
 .opcion.dorada {
+    background: linear-gradient(
+        135deg,
+        #f7df7a,
+        #d9a927,
+        #f4d365
+    );
 
-    background:
-        linear-gradient(
-            135deg,
-            #f8dc72,
-            #d9a927,
-            #f3ce59
-        );
+    border-color: #f7e39a;
+    color: #624300;
 
-    border:
-        1px solid #ffe89a;
-
-    color:
-        #624300;
-
-    box-shadow:
-        0 4px 12px
-        rgba(174, 125, 20, 0.3);
+    box-shadow: 0 4px 12px rgba(174,125,20,.3);
 }
 
 .opcion.dorada:hover {
-
-    background:
-        linear-gradient(
-            135deg,
-            #ffe98b,
-            #e4b638,
-            #f8d96c
-        );
-
-    box-shadow:
-        0 6px 18px
-        rgba(174, 125, 20, 0.45);
+    background: linear-gradient(
+        135deg,
+        #ffea91,
+        #e4b638,
+        #f8da6c
+    );
 }
 
 
-/* =====================================================
+/* =========================
    NINGUNO
-===================================================== */
+========================= */
 
 .opcion.ninguno {
+    background: linear-gradient(
+        135deg,
+        #ba4d40,
+        #87372f
+    );
 
-    background:
-        linear-gradient(
-            135deg,
-            #b94c3f,
-            #87372f
-        );
+    border-color: #d98274;
+    color: white;
 
-    border:
-        1px solid #d98274;
-
-    color: #fff0e8;
-
-    box-shadow:
-        0 4px 12px
-        rgba(120, 40, 30, 0.3);
+    box-shadow: 0 4px 12px rgba(120,40,30,.3);
 }
 
 .opcion.ninguno:hover {
-
-    background:
-        linear-gradient(
-            135deg,
-            #ca5a4c,
-            #963d34
-        );
-
-    box-shadow:
-        0 6px 18px
-        rgba(120, 40, 30, 0.45);
+    background: linear-gradient(
+        135deg,
+        #cc5c4d,
+        #963d34
+    );
 }
 
 
-/* =====================================================
+/* =========================
    MENSAJE
-===================================================== */
+========================= */
 
 #mensaje {
-
     min-height: 25px;
-
     margin-top: 17px;
 
     text-align: center;
 
-    color: #65734a;
-
+    color: #657344;
     font-weight: bold;
 }
 
 
-/* =====================================================
+/* =========================
    TABLA
-===================================================== */
+========================= */
 
 .tabla-contenedor {
-
     margin-top: 28px;
 }
 
 .tabla-titulo {
-
     display: flex;
-
-    justify-content:
-        space-between;
-
+    justify-content: space-between;
     align-items: center;
 
     margin-bottom: 12px;
 }
 
 .tabla-titulo h2 {
-
     margin: 0;
-
-    font-size: 22px;
-
     color: #4b3625;
 }
 
 .contador {
-
     padding: 7px 12px;
-
     border-radius: 20px;
 
-    background:
-        #d7bd94;
-
-    color:
-        #634a31;
+    background: #d7bd94;
+    color: #634a31;
 
     font-size: 13px;
 }
 
 .tabla-wrapper {
-
     width: 100%;
-
     overflow-x: auto;
 
     border-radius: 13px;
-
-    border:
-        1px solid #b9976d;
+    border: 1px solid #b9976d;
 }
 
 table {
-
     width: 100%;
-
-    border-collapse:
-        collapse;
-
     min-width: 550px;
+    border-collapse: collapse;
 }
 
 th {
-
     padding: 14px;
-
-    background:
-        #765338;
-
-    color:
-        #f8e8cb;
-
+    background: #765338;
+    color: #f8e8cb;
     text-align: left;
 }
 
 td {
-
     padding: 13px;
-
-    background:
-        #ead6b5;
-
-    border-bottom:
-        1px solid #cfb38a;
-
-    color:
-        #4b3828;
-}
-
-tr:hover td {
-
-    background:
-        #f0dfc2;
+    background: #ead6b5;
+    border-bottom: 1px solid #cfb38a;
+    color: #4b3828;
 }
 
 td:first-child {
-
     width: 60px;
-
     text-align: center;
-
-    color:
-        #806043;
-
     font-weight: bold;
+    color: #806043;
 }
 
 td:last-child {
-
-    font-family:
-        monospace;
-
+    font-family: monospace;
     font-size: 14px;
 }
 
-.sin-datos {
 
-    text-align: center;
-
-    padding: 25px;
-
-    color:
-        #8d755b;
-
-    font-style: italic;
-}
-
-
-/* =====================================================
-   FILA PAJARITA DORADA
-===================================================== */
+/* =========================
+   FILAS ESPECIALES
+========================= */
 
 .fila-dorada td {
+    background: linear-gradient(
+        90deg,
+        #f4d96b,
+        #edd084
+    );
 
-    background:
-        linear-gradient(
-            90deg,
-            #f4d96b,
-            #edd084
-        );
-
-    color:
-        #654800;
-
-    border-bottom-color:
-        #d6ad38;
+    color: #654800;
+    border-bottom-color: #d6ad38;
 }
-
-.fila-dorada:hover td {
-
-    background:
-        linear-gradient(
-            90deg,
-            #f8e284,
-            #f0d66f
-        );
-}
-
-.fila-dorada td:nth-child(2) {
-
-    font-weight: bold;
-
-    text-shadow:
-        0 1px 2px
-        rgba(100, 70, 0, 0.2);
-}
-
-
-/* =====================================================
-   FILA NINGUNO
-===================================================== */
 
 .fila-ninguno td {
+    background: linear-gradient(
+        90deg,
+        #d98476,
+        #c86a5c
+    );
 
-    background:
-        linear-gradient(
-            90deg,
-            #d98476,
-            #c86a5c
-        );
-
-    color:
-        #fff1eb;
-
-    border-bottom-color:
-        #a94b40;
-}
-
-.fila-ninguno:hover td {
-
-    background:
-        linear-gradient(
-            90deg,
-            #df9183,
-            #ce7365
-        );
-}
-
-.fila-ninguno td:nth-child(2) {
-
-    font-weight: bold;
-
-    color:
-        #fff5ef;
+    color: white;
+    border-bottom-color: #a94b40;
 }
 
 
-/* =====================================================
+/* =========================
    BORRAR
-===================================================== */
+========================= */
 
 #limpiar {
-
     width: 100%;
-
     margin-top: 15px;
-
     padding: 13px;
 
     border-radius: 11px;
+    border: 1px solid #b45d53;
 
-    border:
-        1px solid #b45d53;
-
-    background:
-        #d07a6d;
-
-    color:
-        #fff1ec;
+    background: #d07a6d;
+    color: white;
 
     font-size: 15px;
-
     font-weight: bold;
 
     cursor: pointer;
-
-    transition: 0.2s;
 }
 
 #limpiar:hover {
-
-    background:
-        #ba5e53;
+    background: #ba5e53;
 }
 
 
-/* =====================================================
+/* =========================
    ESTADISTICAS
-===================================================== */
+========================= */
 
 .estadisticas {
-
     margin-top: 40px;
-
     padding: 25px;
-
-    border-radius: 23px;
-
-    background:
-        rgba(242, 222, 190, 0.95);
-
-    border:
-        1px solid rgba(82, 55, 32, 0.2);
-
-    box-shadow:
-        0 15px 35px
-        rgba(55, 35, 20, 0.28);
 }
 
 .estadisticas h2 {
-
     text-align: center;
-
     margin-top: 0;
-
-    margin-bottom: 6px;
-
-    color:
-        #4b3625;
-
-    font-size: 25px;
+    color: #4b3625;
 }
 
 .estadisticas-subtitulo {
-
     text-align: center;
-
-    color:
-        #876d50;
-
+    color: #876d50;
     font-size: 14px;
-
     margin-bottom: 25px;
 }
 
 
-/* =====================================================
+/* =========================
    PODIO
-===================================================== */
+========================= */
 
 .podio {
-
     display: flex;
-
-    justify-content:
-        center;
-
-    align-items:
-        flex-end;
+    justify-content: center;
+    align-items: flex-end;
 
     gap: 10px;
 
     min-height: 230px;
-
     margin-bottom: 30px;
 }
 
 .podio-lugar {
+    width: 31%;
 
     display: flex;
-
     flex-direction: column;
-
-    align-items:
-        center;
-
-    justify-content:
-        flex-end;
-
-    width: 31%;
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .podio-nombre {
+    min-height: 36px;
 
     text-align: center;
 
     font-weight: bold;
-
     font-size: 14px;
 
     margin-bottom: 8px;
-
-    min-height: 36px;
-
-    color:
-        #5a422d;
 }
 
 .podio-porcentaje {
-
-    font-size: 16px;
-
     font-weight: bold;
-
     margin-bottom: 8px;
-
-    color:
-        #74573c;
 }
 
 .podio-bloque {
-
     width: 100%;
 
-    border-radius:
-        10px 10px 0 0;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    font-size: 27px;
+    border-radius: 10px 10px 0 0;
 
+    font-size: 27px;
     font-weight: bold;
 }
 
 .primero .podio-bloque {
-
     height: 130px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #e6c76d,
-            #bd9134
-        );
+    background: linear-gradient(
+        180deg,
+        #e6c76d,
+        #bd9134
+    );
 
-    color:
-        #604300;
+    color: #604300;
 }
 
 .segundo .podio-bloque {
-
     height: 95px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #d9d0c0,
-            #a79b89
-        );
+    background: linear-gradient(
+        180deg,
+        #d9d0c0,
+        #a79b89
+    );
 
-    color:
-        #51493e;
+    color: #51493e;
 }
 
 .tercero .podio-bloque {
-
     height: 70px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #c58c60,
-            #955d3d
-        );
+    background: linear-gradient(
+        180deg,
+        #c58c60,
+        #955d3d
+    );
 
-    color:
-        #4e2d1d;
+    color: #4e2d1d;
 }
 
 
-/* =====================================================
+/* =========================
    PODIO DORADO
-===================================================== */
+========================= */
 
-.podio-lugar.dorada-podio
-.podio-nombre {
-
-    color:
-        #a16d00;
-
-    text-shadow:
-        0 1px 3px
-        rgba(120, 80, 0, 0.2);
+.dorada-podio .podio-nombre,
+.dorada-podio .podio-porcentaje {
+    color: #9b6900;
 }
 
-.podio-lugar.dorada-podio
-.podio-porcentaje {
+.dorada-podio .podio-bloque {
+    background: linear-gradient(
+        180deg,
+        #f9df70,
+        #d6a928,
+        #b88318
+    );
 
-    color:
-        #a16d00;
-}
-
-.podio-lugar.dorada-podio
-.podio-bloque {
-
-    background:
-        linear-gradient(
-            180deg,
-            #f9df70,
-            #d6a928,
-            #b88318
-        );
-
-    color:
-        #5b4000;
-
-    box-shadow:
-        0 4px 14px
-        rgba(160, 110, 0, 0.3);
+    color: #5b4000;
 }
 
 
-/* =====================================================
+/* =========================
    PODIO NINGUNO
-===================================================== */
+========================= */
 
-.podio-lugar.ninguno-podio
-.podio-nombre {
-
-    color:
-        #a74338;
+.ninguno-podio .podio-nombre,
+.ninguno-podio .podio-porcentaje {
+    color: #a74338;
 }
 
-.podio-lugar.ninguno-podio
-.podio-porcentaje {
+.ninguno-podio .podio-bloque {
+    background: linear-gradient(
+        180deg,
+        #cf7164,
+        #a8473c,
+        #82342f
+    );
 
-    color:
-        #a74338;
-}
-
-.podio-lugar.ninguno-podio
-.podio-bloque {
-
-    background:
-        linear-gradient(
-            180deg,
-            #cf7164,
-            #a8473c,
-            #82342f
-        );
-
-    color:
-        #fff1eb;
-
-    box-shadow:
-        0 4px 14px
-        rgba(120, 40, 30, 0.3);
+    color: white;
 }
 
 
-/* =====================================================
+/* =========================
    LISTA ESTADISTICAS
-===================================================== */
+========================= */
 
 .lista-estadisticas {
-
     display: flex;
-
     flex-direction: column;
-
     gap: 11px;
 }
 
 .estadistica {
-
     display: grid;
 
     grid-template-columns:
         160px 1fr 60px;
 
-    align-items:
-        center;
-
+    align-items: center;
     gap: 12px;
 
     padding: 7px;
@@ -908,148 +542,99 @@ td:last-child {
 }
 
 .estadistica-nombre {
-
     font-size: 14px;
-
     font-weight: bold;
-
-    color:
-        #5a422d;
+    color: #5a422d;
 }
 
 .barra {
-
     height: 12px;
 
     border-radius: 20px;
 
-    background:
-        #d3bd9c;
+    background: #d3bd9c;
 
     overflow: hidden;
 }
 
 .barra-relleno {
-
     height: 100%;
 
     border-radius: 20px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #806043,
-            #a9794d
-        );
+    background: linear-gradient(
+        90deg,
+        #806043,
+        #a9794d
+    );
 
-    transition:
-        width 0.4s ease;
+    transition: width .4s ease;
 }
 
 .estadistica-porcentaje {
-
     text-align: right;
-
     font-weight: bold;
-
-    color:
-        #76583c;
+    color: #76583c;
 }
 
 
-/* =====================================================
+/* =========================
    ESTADISTICAS DORADAS
-===================================================== */
+========================= */
 
-.estadistica.dorada-estadistica {
-
-    background:
-        #f2dda0;
-
-    border:
-        1px solid #d6ad3d;
+.dorada-estadistica {
+    background: #f2dda0;
+    border: 1px solid #d6ad3d;
 }
 
-.estadistica.dorada-estadistica
-.estadistica-nombre {
-
-    color:
-        #9b6900;
+.dorada-estadistica .estadistica-nombre,
+.dorada-estadistica .estadistica-porcentaje {
+    color: #9b6900;
 }
 
-.estadistica.dorada-estadistica
-.estadistica-porcentaje {
-
-    color:
-        #9b6900;
-}
-
-.estadistica.dorada-estadistica
-.barra-relleno {
-
-    background:
-        linear-gradient(
-            90deg,
-            #d6a623,
-            #f1ce55
-        );
+.dorada-estadistica .barra-relleno {
+    background: linear-gradient(
+        90deg,
+        #d6a623,
+        #f1ce55
+    );
 }
 
 
-/* =====================================================
+/* =========================
    ESTADISTICAS NINGUNO
-===================================================== */
+========================= */
 
-.estadistica.ninguno-estadistica {
-
-    background:
-        #efd0ca;
-
-    border:
-        1px solid #c7776d;
+.ninguno-estadistica {
+    background: #efd0ca;
+    border: 1px solid #c7776d;
 }
 
-.estadistica.ninguno-estadistica
-.estadistica-nombre {
-
-    color:
-        #a74338;
+.ninguno-estadistica .estadistica-nombre,
+.ninguno-estadistica .estadistica-porcentaje {
+    color: #a74338;
 }
 
-.estadistica.ninguno-estadistica
-.estadistica-porcentaje {
-
-    color:
-        #a74338;
-}
-
-.estadistica.ninguno-estadistica
-.barra-relleno {
-
-    background:
-        linear-gradient(
-            90deg,
-            #a74338,
-            #cf7164
-        );
+.ninguno-estadistica .barra-relleno {
+    background: linear-gradient(
+        90deg,
+        #a74338,
+        #cf7164
+    );
 }
 
 
-/* =====================================================
+/* =========================
    MOVIL
-===================================================== */
+========================= */
 
 @media (max-width: 550px) {
 
     body {
-        padding:
-            18px 10px 40px;
+        padding: 18px 10px 40px;
     }
 
-    .panel {
-        padding: 18px;
-    }
-
+    .panel,
     .estadisticas {
         padding: 18px;
     }
@@ -1068,10 +653,8 @@ td:last-child {
     }
 
     .estadistica {
-
         grid-template-columns:
             120px 1fr 55px;
-
         gap: 7px;
     }
 
@@ -1082,7 +665,6 @@ td:last-child {
     .podio-nombre {
         font-size: 11px;
     }
-
 }
 
 </style>
@@ -1116,7 +698,7 @@ td:last-child {
         </div>
 
         <div id="scramble">
-            Generando...
+            Cargando scramble...
         </div>
 
     </div>
@@ -1126,103 +708,68 @@ td:last-child {
 
     <div class="panel">
 
-
         <button id="botonPrincipal">
-            ✨ Elegir opción
+            Elegir opción
         </button>
 
 
         <div id="opciones">
 
 
-            <button
-                class="opcion"
-                data-opcion="Pescado 1"
-            >
+            <button class="opcion" data-opcion="Pescado 1">
                 🐟 Pescado 1
             </button>
 
-
-            <button
-                class="opcion"
-                data-opcion="Pescado 2"
-            >
+            <button class="opcion" data-opcion="Pescado 2">
                 🐟 Pescado 2
             </button>
 
 
-            <button
-                class="opcion"
-                data-opcion="Cruz 1"
-            >
+            <button class="opcion" data-opcion="Cruz 1">
                 ✝️ Cruz 1
             </button>
 
-
-            <button
-                class="opcion"
-                data-opcion="Cruz 2"
-            >
+            <button class="opcion" data-opcion="Cruz 2">
                 ✝️ Cruz 2
             </button>
 
 
-            <button
-                class="opcion"
-                data-opcion="Pieza de Lego 1"
-            >
+            <button class="opcion" data-opcion="Pieza de Lego 1">
                 🧱 Pieza de Lego 1
             </button>
 
-
-            <button
-                class="opcion"
-                data-opcion="Pieza de Lego 2"
-            >
+            <button class="opcion" data-opcion="Pieza de Lego 2">
                 🧱 Pieza de Lego 2
             </button>
 
 
-            <button
-                class="opcion"
-                data-opcion="Pajarita"
-            >
+            <button class="opcion" data-opcion="Pajarita">
                 🎀 Pajarita
             </button>
 
 
-            <!-- DORADAS -->
-
             <button
                 class="opcion dorada"
-                data-opcion="Pajarita dorada 1"
-            >
+                data-opcion="Pajarita dorada 1">
                 ✨ Pajarita dorada 1
             </button>
 
-
             <button
                 class="opcion dorada"
-                data-opcion="Pajarita dorada 2"
-            >
+                data-opcion="Pajarita dorada 2">
                 ✨ Pajarita dorada 2
             </button>
 
-
             <button
                 class="opcion dorada"
-                data-opcion="Pajarita dorada 3"
-            >
+                data-opcion="Pajarita dorada 3">
                 ✨ Pajarita dorada 3
             </button>
 
 
-            <!-- NINGUNO -->
-
             <button
                 class="opcion ninguno"
-                data-opcion="Ninguno"
-            >
+                data-opcion="Ninguno">
                 ❌ Ninguno
             </button>
 
@@ -1232,20 +779,17 @@ td:last-child {
         <div id="mensaje"></div>
 
 
-        <!-- TABLA -->
+        <!-- REGISTRO -->
 
         <div class="tabla-contenedor">
 
             <div class="tabla-titulo">
 
-                <h2>
-                    📋 Registro
-                </h2>
+                <h2>Registro</h2>
 
                 <span
                     class="contador"
-                    id="contador"
-                >
+                    id="contador">
                     0 selecciones
                 </span>
 
@@ -1259,21 +803,14 @@ td:last-child {
                     <thead>
 
                         <tr>
-
                             <th>N.º</th>
-
                             <th>Opción</th>
-
                             <th>Scramble</th>
-
                         </tr>
 
                     </thead>
 
-
-                    <tbody
-                        id="tablaDatos"
-                    ></tbody>
+                    <tbody id="tablaDatos"></tbody>
 
                 </table>
 
@@ -1289,15 +826,11 @@ td:last-child {
     </div>
 
 
-    <!-- =================================================
-         ESTADISTICAS
-    ================================================== -->
+    <!-- ESTADISTICAS -->
 
     <div class="estadisticas">
 
-        <h2>
-            🏆 Estadísticas
-        </h2>
+        <h2>🏆 Estadísticas</h2>
 
         <div class="estadisticas-subtitulo">
             Porcentaje de cada elección
@@ -1306,14 +839,14 @@ td:last-child {
 
         <div
             class="podio"
-            id="podio"
-        ></div>
+            id="podio">
+        </div>
 
 
         <div
             class="lista-estadisticas"
-            id="listaEstadisticas"
-        ></div>
+            id="listaEstadisticas">
+        </div>
 
     </div>
 
@@ -1322,42 +855,142 @@ td:last-child {
 
 <script>
 
-
 /* =====================================================
-   DATOS
+   CONFIGURACION
 ===================================================== */
+
+const STORAGE_KEY = "pll_selector_datos_v2";
+
+const OPCIONES = [
+    "Pescado 1",
+    "Pescado 2",
+    "Cruz 1",
+    "Cruz 2",
+    "Pieza de Lego 1",
+    "Pieza de Lego 2",
+    "Pajarita",
+    "Pajarita dorada 1",
+    "Pajarita dorada 2",
+    "Pajarita dorada 3",
+    "Ninguno"
+];
 
 let datos = [];
 
 
 /* =====================================================
-   OPCIONES
+   ELEMENTOS
 ===================================================== */
 
-const opcionesDisponibles = [
+const botonPrincipal =
+    document.getElementById("botonPrincipal");
 
-    "Pescado 1",
-    "Pescado 2",
+const opcionesMenu =
+    document.getElementById("opciones");
 
-    "Cruz 1",
-    "Cruz 2",
+const scrambleElemento =
+    document.getElementById("scramble");
 
-    "Pieza de Lego 1",
-    "Pieza de Lego 2",
+const mensaje =
+    document.getElementById("mensaje");
 
-    "Pajarita",
+const tabla =
+    document.getElementById("tablaDatos");
 
-    "Pajarita dorada 1",
-    "Pajarita dorada 2",
-    "Pajarita dorada 3",
+const contador =
+    document.getElementById("contador");
 
-    "Ninguno"
+const botonLimpiar =
+    document.getElementById("limpiar");
 
-];
+const podio =
+    document.getElementById("podio");
+
+const listaEstadisticas =
+    document.getElementById("listaEstadisticas");
 
 
 /* =====================================================
-   CARGAR DATOS
+   SCRAMBLE
+===================================================== */
+
+const CARAS = [
+    "R",
+    "L",
+    "U",
+    "D",
+    "F",
+    "B"
+];
+
+const MODIFICADORES = [
+    "",
+    "'",
+    "2"
+];
+
+const EJES = {
+    R: "X",
+    L: "X",
+
+    U: "Y",
+    D: "Y",
+
+    F: "Z",
+    B: "Z"
+};
+
+
+function generarScramble() {
+
+    const movimientos = [];
+
+    let ultimoEje = null;
+
+    while (movimientos.length < 20) {
+
+        const cara =
+            CARAS[
+                Math.floor(
+                    Math.random() * CARAS.length
+                )
+            ];
+
+        const eje = EJES[cara];
+
+        if (eje === ultimoEje) {
+            continue;
+        }
+
+        const modificador =
+            MODIFICADORES[
+                Math.floor(
+                    Math.random() *
+                    MODIFICADORES.length
+                )
+            ];
+
+        movimientos.push(
+            cara + modificador
+        );
+
+        ultimoEje = eje;
+    }
+
+    return movimientos.join(" ");
+}
+
+
+function nuevoScramble() {
+
+    scrambleElemento.textContent =
+        generarScramble();
+
+}
+
+
+/* =====================================================
+   LOCAL STORAGE
 ===================================================== */
 
 function cargarDatos() {
@@ -1365,48 +998,218 @@ function cargarDatos() {
     try {
 
         const guardado =
-            localStorage.getItem(
-                "mis_selecciones_rubik"
-            );
+            localStorage.getItem(STORAGE_KEY);
 
         if (!guardado) {
-
             return [];
-
         }
 
-        const resultado =
+        const datosGuardados =
             JSON.parse(guardado);
 
-        if (!Array.isArray(resultado)) {
-
+        if (!Array.isArray(datosGuardados)) {
             return [];
-
         }
 
-        return resultado;
+        return datosGuardados.filter(
+            dato =>
+                dato &&
+                typeof dato.opcion === "string" &&
+                typeof dato.scramble === "string"
+        );
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error(
-            "Error al cargar:",
+            "No se pudieron cargar los datos:",
             error
         );
 
         return [];
-
     }
+}
 
+
+function guardarDatos() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(datos)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "No se pudieron guardar los datos:",
+            error
+        );
+
+        return false;
+    }
 }
 
 
 /* =====================================================
-   GUARDAR
+   MENU
 ===================================================== */
 
-function guardarDatos() {
+botonPrincipal.addEventListener(
+    "click",
+    function() {
 
-    try
-      
+        if (
+            opcionesMenu.style.display ===
+            "flex"
+        ) {
+
+            opcionesMenu.style.display =
+                "none";
+
+        } else {
+
+            opcionesMenu.style.display =
+                "flex";
+
+        }
+    }
+);
+
+
+/* =====================================================
+   SELECCION
+===================================================== */
+
+document
+    .querySelectorAll(".opcion")
+    .forEach(
+        boton => {
+
+            boton.addEventListener(
+                "click",
+                function() {
+
+                    const opcion =
+                        this.dataset.opcion;
+
+                    const scramble =
+                        scrambleElemento.textContent;
+
+
+                    datos.push({
+
+                        opcion:
+                            opcion,
+
+                        scramble:
+                            scramble
+
+                    });
+
+
+                    const guardado =
+                        guardarDatos();
+
+
+                    actualizarTodo();
+
+
+                    if (guardado) {
+
+                        mensaje.textContent =
+                            "✓ Guardado: " +
+                            datos.length +
+                            ", " +
+                            opcion;
+
+                    } else {
+
+                        mensaje.textContent =
+                            "⚠️ No se pudo guardar";
+
+                    }
+
+
+                    nuevoScramble();
+
+
+                    opcionesMenu.style.display =
+                        "none";
+                }
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   TABLA
+===================================================== */
+
+function actualizarTabla() {
+
+    tabla.innerHTML = "";
+
+
+    if (datos.length === 0) {
+
+        const fila =
+            document.createElement("tr");
+
+        fila.innerHTML = `
+            <td
+                colspan="3"
+                class="sin-datos">
+                No hay datos guardados
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+
+    } else {
+
+        datos.forEach(
+            (dato, indice) => {
+
+                const fila =
+                    document.createElement("tr");
+
+
+                if (
+                    dato.opcion.includes(
+                        "Pajarita dorada"
+                    )
+                ) {
+
+                    fila.classList.add(
+                        "fila-dorada"
+                    );
+                }
+
+
+                if (
+                    dato.opcion === "Ninguno"
+                ) {
+
+                    fila.classList.add(
+                        "fila-ninguno"
+                    );
+                }
+
+
+                fila.innerHTML = `
+
+                    <td>
+                        ${indice + 1}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(dato.opcion)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(dato.scramble)}
+              
